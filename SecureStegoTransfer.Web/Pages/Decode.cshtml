@@ -1,0 +1,73 @@
+﻿@page
+@model SecureStegoTransfer.Web.Pages.DecodeModel
+@{
+    ViewData["Title"] = "Decode";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Extract Hidden Message</h4>
+                </div>
+                <div class="card-body">
+
+                    <form method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label">Stego Image (PNG only)</label>
+                            <input type="file" name="StegoImage" class="form-control" accept="image/png" required onchange="previewImage(event)" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="Password" class="form-control" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Extract Message
+                        </button>
+                    </form>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Error))
+                    {
+                        <div class="alert alert-danger mt-3">
+                            @Model.Error
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ExtractedMessage))
+                    {
+                        <div class="alert alert-success mt-3">
+                            <strong>Extracted Message:</strong>
+                            <hr />
+                            <pre class="mb-0">@Model.ExtractedMessage</pre>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 text-center">
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Image Preview</h5>
+                </div>
+                <div class="card-body">
+                    <img id="imagePreview" class="img-fluid rounded border" style="max-height:400px;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function previewImage(event) {
+        const reader = new FileReader();
+        reader.onload = function(){
+            const output = document.getElementById('imagePreview');
+            output.src = reader.result;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+</script>

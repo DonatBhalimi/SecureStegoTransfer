@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SecureStegoTransfer.Core/SecureStegoTransfer.Core.csproj" />
+  <Project Path="SecureStegoTransfer.Tests/SecureStegoTransfer.Tests.csproj" />
+</Solution>
